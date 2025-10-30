@@ -318,3 +318,5 @@ Esto levantara los microservicios en:
 - Customers API: `http://localhost:3001`
 - Orders API: `http://localhost:3002`
 - Lambda Orchestrator: `http://localhost:3000`
+
+En la carpeta docs se anexa la colección de Postman para probar las APIs.
