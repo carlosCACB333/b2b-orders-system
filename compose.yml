@@ -1,0 +1,57 @@
+services:
+
+  app-db:
+    image: mysql:9.5
+    environment:
+      - MYSQL_ROOT_PASSWORD=${DB_PASSWORD}
+      - MYSQL_DATABASE=${DB_NAME}
+    volumes:
+      - app-db-data:/var/lib/mysql
+    ports:
+      - ${DB_PORT}:${DB_PORT}
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  customers-api:
+    image: customers-api
+    build:
+      context: customers-api/
+      dockerfile: Dockerfile
+      target: development
+    environment:
+      - DATABASE_URL=mysql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}
+    env_file:
+      - .env
+    volumes:
+      - ./customers-api:/app
+      - /app/node_modules
+    depends_on:
+      app-db:
+        condition: service_healthy
+    ports:
+      - ${CUSTOMERS_API_PORT}:${CUSTOMERS_API_PORT}
+
+  orders-api:
+    image: orders-api
+    build:
+      context: orders-api/
+      dockerfile: Dockerfile
+      target: development
+    environment:
+      - DATABASE_URL=mysql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}
+    env_file:
+      - .env
+    volumes:
+      - ./orders-api:/app
+      - /app/node_modules
+    depends_on:
+      app-db:
+        condition: service_healthy
+    ports:
+      - ${ORDERS_API_PORT}:${ORDERS_API_PORT}
+
+volumes:
+  app-db-data:

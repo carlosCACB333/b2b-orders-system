@@ -1,0 +1,25 @@
+# "org" ensures this Service is used with the correct Serverless Framework Access Key.
+org: bonys
+# "app" enables Serverless Framework Dashboard features and sharing them with other Services.
+app: lambda-orchstrator
+# "service" is the name of this project. This will also be added to your AWS resource names.
+service: lambda-orchestrator
+
+provider:
+  name: aws
+  runtime: nodejs22.x
+  environment:
+    CUSTOMER_API_URL: "http://localhost:3001/api/v1"
+    ORDER_API_URL: "http://localhost:3002/api/v1"
+    SERVICE_TOKEN: "your_service_token_key"
+
+plugins:
+  - serverless-offline
+
+functions:
+  createAndConfirmOrder:
+    handler: src/handler.createAndConfirmOrder
+    events:
+      - httpApi:
+          path: /orchestrator/create-and-confirm-order
+          method: post

@@ -1,0 +1,21 @@
+{
+  "name": "lambda-orchestrator",
+  "version": "1.0.0",
+  "description": "Lambda orchestrator for B2B orders system",
+  "main": "handler.js",
+  "scripts": {
+    "login": "serverless login",
+    "dev": "serverless offline --httpPort 3000 --lambdaPort 3033 --reloadHandler",
+    "aws:dev": "serverless deploy --stage dev",
+    "deploy": "serverless deploy"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "serverless-offline": "^14.3.0"
+  },
+  "dependencies": {
+    "uuid": "^11.0.3"
+  }
+}
